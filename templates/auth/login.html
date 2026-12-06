@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}로그인 · 쌀담{% endblock %}
+
+{% block content %}
+  <section class="auth">
+    <h1 class="page-title">로그인</h1>
+
+    {% if error %}<p class="form-alert" role="alert">{{ error }}</p>{% endif %}
+
+    <form class="auth-form" method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+      <div class="field">
+        <label for="f-email">이메일</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" value="{{ email }}">
+      </div>
+      <div class="field">
+        <label for="f-password">비밀번호</label>
+        <input id="f-password" name="password" type="password" autocomplete="current-password">
+      </div>
+      <button type="submit" class="button">로그인</button>
+    </form>
+
+    <p class="auth-switch">아직 회원이 아니라면 <a href="{{ url_for('signup') }}">회원가입</a></p>
+  </section>
+{% endblock %}

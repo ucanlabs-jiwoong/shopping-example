@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}회원가입 · 쌀담{% endblock %}
+
+{% macro field(key, label, type='text', autocomplete='', hint='') %}
+  <div class="field{% if errors[key] %} has-error{% endif %}">
+    <label for="f-{{ key }}">{{ label }}</label>
+    <input id="f-{{ key }}" name="{{ key }}" type="{{ type }}" autocomplete="{{ autocomplete }}"
+           {% if type != 'password' %}value="{{ form[key] or '' }}"{% endif %}
+           {% if errors[key] %}aria-invalid="true" aria-describedby="e-{{ key }}"{% endif %}>
+    {% if hint %}<p class="hint">{{ hint }}</p>{% endif %}
+    {% if errors[key] %}<p class="err" id="e-{{ key }}">{{ errors[key] }}</p>{% endif %}
+  </div>
+{% endmacro %}
+
+{% block content %}
+  <section class="auth">
+    <h1 class="page-title">회원가입</h1>
+
+    <form class="auth-form" method="post" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {{ field('name', '이름', autocomplete='name') }}
+      {{ field('email', '이메일', type='email', autocomplete='email') }}
+      {{ field('password', '비밀번호', type='password', autocomplete='new-password', hint='8자 이상으로 입력해 주세요.') }}
+      {{ field('password_confirm', '비밀번호 확인', type='password', autocomplete='new-password') }}
+      <button type="submit" class="button">가입하기</button>
+    </form>
+
+    <p class="auth-switch">이미 회원이라면 <a href="{{ url_for('login') }}">로그인</a></p>
+  </section>
+{% endblock %}

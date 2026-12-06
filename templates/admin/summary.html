@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}관리자 요약 · 쌀담{% endblock %}
+
+{% block content %}
+  {% include "admin/_tabs.html" %}
+  <div class="admin-head"><h1 class="page-title">요약</h1></div>
+
+  <dl class="stats">
+    <div><dt>등록 상품 수</dt><dd>{{ '{:,}'.format(product_count) }}개</dd></div>
+    <div><dt>회원 수</dt><dd>{{ '{:,}'.format(member_count) }}명</dd></div>
+    <div><dt>결제된 주문 수</dt><dd>{{ '{:,}'.format(paid_count) }}건</dd></div>
+    <div><dt>결제 금액 합계</dt><dd>{{ paid_total|won }}</dd></div>
+  </dl>
+
+  <h2 class="section-title">재고 {{ low_stock_limit }}개 이하인 판매 상품</h2>
+  {% if low_stock %}
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col">상품코드</th>
+          <th scope="col">상품명</th>
+          <th scope="col" class="num">재고</th>
+          <th scope="col">판매 상태</th>
+          <th scope="col">관리</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in low_stock %}
+        <tr>
+          <td class="code">{{ p.code }}</td>
+          <td class="name">{{ p.name }}</td>
+          <td class="num">{{ '{:,}'.format(p.stock) }}</td>
+          <td><span class="badge">{{ p.status }}</span></td>
+          <td><div class="row-actions"><a href="{{ url_for('admin_product_edit', code=p.code) }}">수정</a></div></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">재고가 {{ low_stock_limit }}개 이하인 판매 상품이 없습니다.</p>
+  {% endif %}
+{% endblock %}

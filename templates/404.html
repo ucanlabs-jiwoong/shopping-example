@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}페이지를 찾을 수 없습니다 · 쌀담{% endblock %}
+
+{% block content %}
+  <section class="notfound">
+    <h1 class="page-title">페이지를 찾을 수 없습니다</h1>
+    <p><a href="{{ url_for('index') }}">홈</a> · <a href="{{ url_for('product_list') }}">전체 상품</a></p>
+  </section>
+{% endblock %}

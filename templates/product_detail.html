@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} · 쌀담{% endblock %}
+
+{% block content %}
+  <p class="back"><a href="{{ url_for('product_list') }}">← 전체 상품</a></p>
+
+  <article class="detail">
+    {% include "_photo.html" %}
+
+    <div class="detail-info">
+      <span class="badge">{{ p.status }}</span>
+      <h1 class="page-title">{{ p.name }}</h1>
+      <p class="volume">{{ p.volume_ml }}ml</p>
+      <p class="price">{{ p.price|won }}</p>
+      <p class="ship-line">배송비 3,000원 · 상품 합계 40,000원 이상 무료</p>
+
+      <dl class="spec">
+        <dt>공개 성분</dt><dd>{{ p.ingredients or '등록된 정보 없음' }}</dd>
+        <dt>시험 상태</dt><dd>{{ p.test_status or '등록된 정보 없음' }}</dd>
+        <dt>출시 계획</dt><dd>{{ p.launch_plan or '등록된 정보 없음' }}</dd>
+        <dt>사용 방법</dt><dd>{{ p.usage or '등록된 정보 없음' }}</dd>
+      </dl>
+
+      {% if p.upcoming %}
+      <p class="notice">아직 주문할 수 없습니다</p>
+      {% elif p.sold_out %}
+      <p class="notice">품절입니다</p>
+      {% elif p.can_buy %}
+      <div class="buy" data-buy data-code="{{ p.code }}" data-limit="{{ p.buy_limit }}">
+        <fieldset class="packs">
+          <legend>포장</legend>
+          <label><input type="radio" name="pack" value="basic" checked> 기본 포장</label>
+          <label><input type="radio" name="pack" value="gift"> 선물 포장</label>
+        </fieldset>
+        <div class="qty-row">
+          <label for="buy-qty">수량</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="수량 줄이기">−</button>
+            <input id="buy-qty" type="text" inputmode="numeric" value="1" autocomplete="off" aria-describedby="buy-msg">
+            <button type="button" data-step="1" aria-label="수량 늘리기">+</button>
+          </div>
+        </div>
+        <button type="button" class="button" data-add>장바구니 담기</button>
+        <p class="buy-msg" id="buy-msg" role="status" hidden></p>
+      </div>
+      {% endif %}
+    </div>
+  </article>
+{% endblock %}

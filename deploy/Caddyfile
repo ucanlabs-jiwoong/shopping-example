@@ -1,0 +1,11 @@
+# Caddy가 바깥 요청을 받아 gunicorn(127.0.0.1:8000)으로 넘긴다.
+# 설치: sudo cp deploy/Caddyfile /etc/caddy/Caddyfile && sudo systemctl reload caddy
+#
+# 도메인이 있으면 아래 example.com을 내 도메인으로 바꾼다. Caddy가 HTTPS 인증서를 자동으로 받는다.
+# 도메인이 없으면 example.com 대신 :80 이라고 쓴다. 이 경우 주소는 http://서버IP 이고 HTTPS는 쓰지 못한다.
+example.com {
+	request_body {
+		max_size 8MB
+	}
+	reverse_proxy 127.0.0.1:8000
+}

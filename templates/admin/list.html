@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}상품 관리 · 쌀담{% endblock %}
+
+{% block content %}
+  {% include "admin/_tabs.html" %}
+  <div class="admin-head">
+    <h1 class="page-title">상품 관리</h1>
+    <a class="button" href="{{ url_for('admin_product_new') }}">+ 상품 추가</a>
+  </div>
+
+  {% if products %}
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th scope="col">사진</th>
+          <th scope="col">상품코드</th>
+          <th scope="col">상품명</th>
+          <th scope="col" class="num">판매가</th>
+          <th scope="col" class="num">재고</th>
+          <th scope="col">판매 상태</th>
+          <th scope="col">관리</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td><img class="thumb" src="{{ p.image_url }}" alt="" width="64" height="48"></td>
+          <td class="code">{{ p.code }}</td>
+          <td class="name">{{ p.name }}</td>
+          <td class="num">{{ p.price|won }}</td>
+          <td class="num">{{ '{:,}'.format(p.stock) }}</td>
+          <td><span class="badge">{{ p.status }}</span></td>
+          <td>
+            <div class="row-actions">
+              <a href="{{ url_for('admin_product_edit', code=p.code) }}">수정</a>
+              <form method="post" action="{{ url_for('admin_product_delete', code=p.code) }}"
+                    data-confirm="{{ p.name }} 상품을 삭제할까요? 되돌릴 수 없습니다">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="danger">삭제</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">등록된 상품이 없습니다. ‘+ 상품 추가’로 첫 상품을 등록해 주세요.</p>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='admin.js') }}"></script>{% endblock %}

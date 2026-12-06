@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}주문서 · 쌀담{% endblock %}
+
+{% block content %}
+  <section class="cart checkout" data-checkout
+           data-products-url="{{ url_for('cart_products') }}"
+           data-orders-url="{{ url_for('api_orders') }}"
+           data-csrf="{{ csrf_token() }}"
+           data-client-key="{{ toss_client_key }}"
+           data-success-url="{{ url_for('checkout_success') }}"
+           data-fail-url="{{ url_for('checkout_fail') }}"
+           data-pending-note="{{ pending_note }}">
+    <p class="back"><a href="{{ url_for('cart') }}">← 장바구니</a></p>
+    <h1 class="page-title">주문서</h1>
+
+    {% if not toss_ready %}<p class="form-alert" role="alert">{{ key_missing }}</p>{% endif %}
+    <p class="form-alert" role="alert" data-checkout-alert hidden></p>
+    <p class="empty" data-checkout-loading>장바구니를 불러오고 있습니다.</p>
+
+    <div class="cart-body" data-checkout-body hidden>
+      <div class="checkout-main">
+        <h2 class="section-title">주문 상품</h2>
+        <ul class="cart-lines" data-checkout-lines></ul>
+
+        <h2 class="section-title">배송 정보</h2>
+        <div class="product-form ship-form">
+          <div class="field">
+            <label for="f-recipient">받는 사람</label>
+            <input id="f-recipient" name="recipient" type="text" autocomplete="name" value="{{ current_user.name }}">
+            <p class="err" data-err="recipient" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">연락처</label>
+            <input id="f-phone" name="phone" type="text" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678">
+            <p class="err" data-err="phone" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-address">배송지</label>
+            <input id="f-address" name="address" type="text" autocomplete="street-address">
+            <p class="err" data-err="address" hidden></p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="cart-summary" aria-label="결제 예정 금액">
+        <dl>
+          <div><dt>상품 합계</dt><dd data-subtotal></dd></div>
+          <div><dt>배송비</dt><dd data-shipping></dd></div>
+          <div class="grand"><dt>결제 예정액</dt><dd data-total></dd></div>
+        </dl>
+        <p class="hint">배송비 3,000원 · 상품 합계 40,000원 이상 무료</p>
+        {% if toss_ready %}
+        <button type="button" class="button" data-pay>테스트 결제하기</button>
+        <p class="hint">테스트 결제라서 실제로 돈이 빠져나가지 않습니다.</p>
+        {% endif %}
+        <p class="err" role="alert" data-pay-msg hidden></p>
+      </aside>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+{% if toss_ready %}<script src="https://js.tosspayments.com/v2/standard"></script>{% endif %}
+<script src="{{ url_for('static', filename='checkout.js') }}"></script>
+{% endblock %}

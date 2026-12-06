@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}장바구니 · 쌀담{% endblock %}
+
+{% block content %}
+  <section class="cart" data-cart-page
+           data-products-url="{{ url_for('cart_products') }}"
+           data-logged-in="{{ '1' if current_user else '0' }}"
+           data-checkout-url="/checkout"
+           data-login-url="{{ url_for('login', next='/checkout') }}">
+    <h1 class="page-title">장바구니</h1>
+
+    <div data-cart-notices></div>
+    <p class="empty" data-cart-loading>장바구니를 불러오고 있습니다.</p>
+
+    <div data-cart-empty hidden>
+      <p class="empty">장바구니에 담은 상품이 없습니다.</p>
+      <p class="cart-back"><a class="button ghost" href="{{ url_for('product_list') }}">상품 보러 가기</a></p>
+    </div>
+
+    <div class="cart-body" data-cart-body hidden>
+      <ul class="cart-lines" data-cart-lines></ul>
+
+      <aside class="cart-summary" aria-label="결제 예정 금액">
+        <dl>
+          <div><dt>상품 합계</dt><dd data-subtotal></dd></div>
+          <div><dt>배송비</dt><dd data-shipping></dd></div>
+          <div class="grand"><dt>결제 예정액</dt><dd data-total></dd></div>
+        </dl>
+        <p class="hint">배송비 3,000원 · 상품 합계 40,000원 이상 무료</p>
+        <a class="button" data-order href="#"></a>
+      </aside>
+    </div>
+  </section>
+{% endblock %}

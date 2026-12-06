@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}주문 내역 · 쌀담{% endblock %}
+
+{% block content %}
+  <section class="receipt">
+    <h1 class="page-title">주문 내역</h1>
+    {% if o.status == '결제 대기' %}
+    <p class="form-alert">아직 결제가 끝나지 않은 주문입니다.</p>
+    {% endif %}
+
+    <dl class="spec profile">
+      <dt>주문번호</dt><dd class="code">{{ o.order_no }}</dd>
+      <dt>상태</dt><dd><span class="badge">{{ o.status }}</span></dd>
+      <dt>주문일</dt><dd>{{ o.created_at|replace('T', ' ') }}</dd>
+      {% if not is_owner %}<dt>회원</dt><dd>{{ o.user_name or '탈퇴한 회원' }}{% if o.user_email %} ({{ o.user_email }}){% endif %}</dd>{% endif %}
+    </dl>
+
+    <h2 class="section-title">주문 상품</h2>
+    <ul class="cart-lines">
+      {% for l in o.lines %}
+      <li class="receipt-line">
+        <div>
+          <p class="line-name">{{ l.name }}</p>
+          <p class="line-meta">{% if l.pack %}{{ l.pack }} · {% endif %}{{ l.price|won }} × {{ l.qty }}</p>
+        </div>
+        <p class="line-total">{{ l.total|won }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="cart-summary">
+      <dl>
+        <div><dt>상품 합계</dt><dd>{{ o.subtotal|won }}</dd></div>
+        <div><dt>배송비</dt><dd>{{ '무료' if o.shipping_fee == 0 else o.shipping_fee|won }}</dd></div>
+        <div class="grand"><dt>{{ '결제 예정액' if o.status == '결제 대기' else '결제 금액' }}</dt><dd>{{ o.amount|won }}</dd></div>
+      </dl>
+    </div>
+
+    <h2 class="section-title">배송 정보</h2>
+    <dl class="spec profile">
+      <dt>받는 사람</dt><dd>{{ o.recipient }}</dd>
+      <dt>연락처</dt><dd>{{ o.phone }}</dd>
+      <dt>배송지</dt><dd>{{ o.address }}</dd>
+    </dl>
+
+    <p class="auth-switch">
+      {% if is_owner %}<a href="{{ url_for('mypage') }}">마이페이지</a> · <a href="{{ url_for('product_list') }}">상품 더 보기</a>
+      {% else %}<a href="{{ url_for('admin_orders') }}">← 결제 내역</a>{% endif %}
+    </p>
+  </section>
+{% endblock %}

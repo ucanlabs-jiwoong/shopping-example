@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ '결제 확인' if success else '결제하지 못했습니다' }} · 쌀담{% endblock %}
+
+{% block content %}
+  {% if success %}
+  <section class="notfound" data-confirm
+           data-confirm-url="{{ url_for('api_confirm') }}"
+           data-csrf="{{ csrf_token() }}"
+           data-payment-key="{{ payment_key }}"
+           data-order-id="{{ order_no }}"
+           data-amount="{{ amount }}"
+           data-pending-note="{{ pending_note }}">
+    <h1 class="page-title" data-confirm-title>결제를 확인하고 있습니다</h1>
+    <p data-confirm-msg role="status">창을 닫지 말고 잠시 기다려 주세요.</p>
+    <p data-confirm-links hidden><a href="{{ url_for('cart') }}">장바구니</a> · <a href="{{ url_for('mypage') }}">마이페이지</a></p>
+  </section>
+  {% else %}
+  <section class="notfound">
+    <h1 class="page-title">결제하지 못했습니다</h1>
+    {% if reason %}<p>{{ reason }}</p>{% endif %}
+    <p>{{ pending_note }}.</p>
+    <p><a href="{{ url_for('cart') }}">장바구니</a> · <a href="{{ url_for('mypage') }}">마이페이지</a></p>
+  </section>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}{% if success %}<script src="{{ url_for('static', filename='checkout.js') }}"></script>{% endif %}{% endblock %}

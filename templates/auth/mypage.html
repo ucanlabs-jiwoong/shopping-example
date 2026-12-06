@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}마이페이지 · 쌀담{% endblock %}
+
+{% block content %}
+  <section class="auth wide">
+    <h1 class="page-title">마이페이지</h1>
+    <dl class="spec profile">
+      <dt>이름</dt><dd>{{ current_user.name }}</dd>
+      <dt>이메일</dt><dd>{{ current_user.email }}</dd>
+      <dt>회원 구분</dt><dd>{{ '관리자' if current_user.is_admin else '일반 회원' }}</dd>
+    </dl>
+
+    <h2 class="section-title orders-title">내 주문</h2>
+    {% if orders %}
+    <ul class="cart-lines">
+      {% for o in orders %}
+      <li class="receipt-line">
+        <div>
+          <a class="line-name" href="{{ url_for('receipt', order_no=o.order_no) }}">{{ o.item_lines|join(', ') }}</a>
+          <p class="line-meta">{{ o.created_at[:10] }} · <span class="code">{{ o.order_no }}</span></p>
+          <span class="badge">{{ o.status }}</span>
+        </div>
+        <p class="line-total">{{ o.amount|won }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">아직 주문한 내역이 없습니다.</p>
+    {% endif %}
+  </section>
+{% endblock %}

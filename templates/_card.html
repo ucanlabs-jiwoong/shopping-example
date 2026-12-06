@@ -1,0 +1,12 @@
+{# 상품 카드. show_launch가 참이면 출시 계획도 넣는다. #}
+<li class="card">
+  <a href="{{ url_for('product_detail', code=p.code) }}">
+    {% include "_photo.html" %}
+    <div class="info">
+      <span class="badge">{{ p.status }}</span>
+      <h3>{{ p.name }}</h3>
+      <p class="volume">{{ p.volume_ml }}ml{% if show_launch and p.launch_plan %} · 출시 계획 {{ p.launch_plan }}{% endif %}</p>
+      <p class="price">{{ p.price|won }}</p>
+    </div>
+  </a>
+</li>

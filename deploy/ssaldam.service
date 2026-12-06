@@ -1,0 +1,15 @@
+# 쌀담 쇼핑몰을 서버가 켜질 때마다 자동으로 실행하는 systemd 서비스.
+# 설치: sudo cp deploy/ssaldam.service /etc/systemd/system/ && sudo systemctl enable --now ssaldam
+[Unit]
+Description=Ssaldam shop (Flask + gunicorn)
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ssaldam
+# SQLite 파일 하나를 쓰므로 프로세스는 1개만 띄우고 스레드로 동시 요청을 받는다.
+ExecStart=/home/ubuntu/ssaldam/.venv/bin/gunicorn --workers 1 --threads 4 --bind 127.0.0.1:8000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

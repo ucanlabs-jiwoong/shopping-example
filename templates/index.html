@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}쌀담 · 쌀뜨물의 맑음을 담은 자연주의 스킨케어{% endblock %}
+
+{% block band %}<p class="ship">배송비 3,000원 · 상품 합계 40,000원 이상 무료</p>{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <small>비던스의 첫 브랜드</small>
+    <h1>쌀뜨물의 맑음을 담은 <em>자연주의 스킨케어</em></h1>
+    <p class="keywords">맑음 · 단정함 · 정갈함</p>
+  </section>
+
+  <section class="products" aria-labelledby="products-title">
+    <h2 id="products-title">상품</h2>
+    <ul class="grid">
+      {% for p in products %}{% include "_card.html" %}{% endfor %}
+    </ul>
+  </section>
+
+  <section class="story" aria-labelledby="story-title">
+    <h2 id="story-title">브랜드 이야기</h2>
+    <div>
+      <p>쌀을 씻을 때마다 뽀얀 쌀뜨물을 그냥 흘려보내는 것이 아쉬웠습니다. 부엌에서 매일 만나는 재료를 세면대 위의 물건으로 옮길 수 있을지 궁금해졌고, 그 질문이 창업의 출발점이 되었습니다.</p>
+      <p>재료를 고르는 일보다 먼저 정한 것은 태도였습니다. <b>담은 것만 말하고, 담지 않은 것은 말하지 않기로 했습니다.</b></p>
+      <p>쌀담이라는 이름에는 쌀뜨물의 ‘쌀’, 한옥 담장의 ‘담’, 그릇에 정갈하게 ‘담다’를 담았습니다.</p>
+      <p class="note">‘맑음’은 브랜드 분위기를 나타내는 말이며 피부 효과를 뜻하지 않습니다.</p>
+    </div>
+  </section>
+{% endblock %}

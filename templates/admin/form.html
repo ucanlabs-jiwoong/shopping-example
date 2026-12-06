@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ '상품 추가' if is_new else '상품 수정' }} · 쌀담{% endblock %}
+
+{% macro field(key, label, hint='', numeric=false, required=false) %}
+  <div class="field{% if errors[key] %} has-error{% endif %}">
+    <label for="f-{{ key }}">{{ label }}{% if not required %} <span class="optional">(선택)</span>{% endif %}</label>
+    <input id="f-{{ key }}" name="{{ key }}" type="text" value="{{ form[key] if form[key] is not none else '' }}"
+           {% if numeric %}inputmode="numeric" autocomplete="off"{% endif %}
+           {% if errors[key] %}aria-invalid="true" aria-describedby="e-{{ key }}"{% endif %}>
+    {% if hint %}<p class="hint">{{ hint }}</p>{% endif %}
+    {% if errors[key] %}<p class="err" id="e-{{ key }}">{{ errors[key] }}</p>{% endif %}
+  </div>
+{% endmacro %}
+
+{% block content %}
+  {% include "admin/_tabs.html" %}
+  <p class="back"><a href="{{ url_for('admin_products') }}">← 상품 관리</a></p>
+  <h1 class="page-title">{{ '상품 추가' if is_new else '상품 수정' }}</h1>
+
+  {% if errors %}<p class="form-alert" role="alert">저장하지 않았습니다. 안내가 붙은 칸을 고쳐 주세요.</p>{% endif %}
+
+  <form class="product-form" method="post" enctype="multipart/form-data" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% if is_new %}
+      {{ field('code', '상품코드', '영문 대문자, 숫자, 하이픈(-)만 쓸 수 있습니다. 등록한 뒤에는 바꿀 수 없습니다.', required=true) }}
+    {% else %}
+      <div class="field">
+        <label for="f-code">상품코드</label>
+        <input id="f-code" type="text" value="{{ form.code }}" disabled>
+        <p class="hint">상품코드는 바꿀 수 없습니다.</p>
+      </div>
+    {% endif %}
+
+    {{ field('brand', '브랜드', required=true) }}
+    {{ field('name', '상품명', required=true) }}
+
+    <div class="field-row">
+      {{ field('volume_ml', '용량 (ml)', numeric=true, required=true) }}
+      {{ field('price', '판매가 (원)', numeric=true, required=true) }}
+      {{ field('stock', '재고 (개)', numeric=true, required=true) }}
+    </div>
+
+    <div class="field{% if errors.status %} has-error{% endif %}">
+      <label for="f-status">판매 상태</label>
+      <select id="f-status" name="status">
+        {% for s in statuses %}<option value="{{ s }}"{% if form.status == s %} selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+      {% if errors.status %}<p class="err">{{ errors.status }}</p>{% endif %}
+    </div>
+
+    {{ field('launch_plan', '출시 계획') }}
+    {{ field('ingredients', '공개 성분') }}
+    {{ field('test_status', '시험 상태') }}
+    {{ field('usage', '사용 방법') }}
+
+    <div class="field{% if errors.image %} has-error{% endif %}">
+      <label for="f-image">상품 사진 <span class="optional">(선택)</span></label>
+      {% if p %}
+      <div class="current-photo">
+        <img class="thumb" src="{{ p.image_url }}" alt="" width="64" height="48">
+        <span>{{ '지금 쓰는 사진입니다. 새 사진을 고르면 바뀝니다.' if p.has_photo else '사진이 없어 기본 그림을 쓰고 있습니다.' }}</span>
+      </div>
+      {% endif %}
+      <input id="f-image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+             {% if errors.image %}aria-invalid="true" aria-describedby="e-image"{% endif %}>
+      <p class="hint">JPG, PNG, WEBP · 3MB 이하. 사진을 올리지 않으면 기본 그림을 씁니다.</p>
+      {% if errors.image %}<p class="err" id="e-image">{{ errors.image }}</p>{% endif %}
+      {% if errors and not errors.image %}<p class="hint">사진을 골랐다면 다시 골라 주세요.</p>{% endif %}
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="button">{{ '상품 등록' if is_new else '수정 내용 저장' }}</button>
+      <a class="button ghost" href="{{ url_for('admin_products') }}">취소</a>
+    </div>
+  </form>
+{% endblock %}

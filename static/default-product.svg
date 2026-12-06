@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="기본 상품 그림">
+  <rect width="400" height="300" fill="#f3ebdd"/>
+  <g fill="none" stroke="#8a6a2f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 128h100"/>
+    <path d="M146 128c-22 14-34 34-34 56 0 24 20 40 88 40s88-16 88-40c0-22-12-42-34-56"/>
+    <path d="M158 128v-12c0-6 6-10 14-10h56c8 0 14 4 14 10v12"/>
+  </g>
+</svg>

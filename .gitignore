@@ -1,0 +1,8 @@
+.env
+.secret_key
+.venv/
+__pycache__/
+shop.sqlite3
+uploads/
+.DS_Store
+.claude/

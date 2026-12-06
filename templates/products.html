@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}전체 상품 · 쌀담{% endblock %}
+
+{% block content %}
+  <section class="products page" aria-labelledby="products-title">
+    <h1 id="products-title" class="page-title">전체 상품</h1>
+    {% if products %}
+    <ul class="grid">
+      {% set show_launch = true %}
+      {% for p in products %}{% include "_card.html" %}{% endfor %}
+    </ul>
+    {% else %}
+    <p class="note">지금 볼 수 있는 상품이 없습니다.</p>
+    {% endif %}
+  </section>
+{% endblock %}

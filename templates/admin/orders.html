@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}결제 내역 · 쌀담{% endblock %}
+
+{% block content %}
+  {% include "admin/_tabs.html" %}
+  <div class="admin-head">
+    <h1 class="page-title">결제 내역</h1>
+    <p class="total">결제 완료 금액 합계 <b>{{ paid_total|won }}</b></p>
+  </div>
+
+  {% if orders %}
+  <div class="table-wrap">
+    <table class="admin-table orders">
+      <thead>
+        <tr>
+          <th scope="col">주문번호</th>
+          <th scope="col">주문일</th>
+          <th scope="col">회원</th>
+          <th scope="col">상품 목록</th>
+          <th scope="col" class="num">결제 금액</th>
+          <th scope="col" class="num">배송비</th>
+          <th scope="col">받는 사람 · 연락처 · 배송지</th>
+          <th scope="col">상태</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td class="code"><a href="{{ url_for('receipt', order_no=o.order_no) }}">{{ o.order_no }}</a></td>
+          <td class="date">{{ o.created_at|replace('T', ' ') }}</td>
+          <td class="who">{{ o.user_name or '탈퇴한 회원' }}{% if o.user_email %}<br><small>{{ o.user_email }}</small>{% endif %}</td>
+          <td class="name">{% for line in o.item_lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+          <td class="num">{{ o.amount|won }}</td>
+          <td class="num">{{ o.shipping_fee|won }}</td>
+          <td class="name">{{ o.recipient }} · {{ o.phone }}<br><small>{{ o.address }}</small></td>
+          <td>
+            <span class="badge">{{ o.status }}</span>
+            {% if o.can_ship %}
+            <form class="status-form" method="post" action="{{ url_for('admin_order_status', order_no=o.order_no) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <label class="sr-only" for="s-{{ loop.index }}">주문 {{ o.order_no }} 상태 바꾸기</label>
+              <select id="s-{{ loop.index }}" name="status">
+                {% for s in shipping_statuses %}<option value="{{ s }}"{% if o.status == s %} selected{% endif %}>{{ s }}</option>{% endfor %}
+              </select>
+              <button type="submit">변경</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="empty">아직 결제 내역이 없습니다</p>
+  {% endif %}
+{% endblock %}
