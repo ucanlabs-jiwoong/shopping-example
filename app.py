@@ -115,6 +115,13 @@ app.config.update(
 )
 
 
+# nginx 뒤에서 돌 때(.env에 BEHIND_PROXY=1) nginx가 넘겨준 접속 주소와 프로토콜을 믿고 쓴다.
+if os.environ.get("BEHIND_PROXY", "") == "1":
+    from werkzeug.middleware.proxy_fix import ProxyFix
+
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+
+
 # ---------- 데이터베이스 ----------
 
 def connect():
